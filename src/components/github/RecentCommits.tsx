@@ -10,7 +10,11 @@ export function RecentCommits({ commits }: { commits: GithubCommit[] }) {
   if (commits.length === 0) return null;
 
   return (
-    <ul className="divide-y divide-border overflow-hidden rounded-3xl border border-border">
+    // `w-0 min-w-full`: the rows truncate with `nowrap`, and nowrap text
+    // gives a list a huge minimum width. On phones that stretched the whole
+    // page container (flex-1 main) past the screen. Zero width plus a 100%
+    // minimum makes the list ignore its text's width and just fill the column.
+    <ul className="w-0 min-w-full divide-y divide-border overflow-hidden rounded-3xl border border-border">
       {commits.map((commit) => (
         <li key={commit.url}>
           <a
