@@ -312,7 +312,7 @@ export type NewVaultJournalEntry = typeof vaultJournal.$inferInsert;
  *
  * PRD-flavored change-log entries. Each post documents something that
  * shipped: what problem it solved, how it was built, what moved.
- * See BLOG_PLAN.md for the design rationale.
+ * See docs/plans/BLOG_PLAN.md for the design rationale.
  *
  * `slug` is the URL segment (/blog/[slug]). Unique. Kebab-case enforced at
  *   the Zod layer.
