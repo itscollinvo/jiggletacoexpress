@@ -21,9 +21,15 @@ export function GithubRepoCard({ repo }: { repo: GithubRepo }) {
         <h3 className="break-words text-base font-semibold text-foreground transition-colors group-hover:text-accent-hover">
           {repo.name}
         </h3>
-        <p className="mt-2 line-clamp-2 flex-1 text-sm leading-6 text-foreground/70">
-          {repo.description ?? "No description yet."}
-        </p>
+        {repo.description ? (
+          <p className="mt-2 line-clamp-2 flex-1 text-sm leading-6 text-foreground/70">
+            {repo.description}
+          </p>
+        ) : (
+          // No GitHub description: keep the footer pinned to the bottom
+          // without filler text.
+          <div className="flex-1" />
+        )}
         <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-foreground/50">
           {repo.language ? (
             <span className="inline-flex items-center gap-1.5">
