@@ -67,7 +67,7 @@ export default async function AdminDashboardPage() {
           </Link>
 
           {/* Vault admin surface removed in V.2 — all vault editing now
-            * happens through the terminal at /vault/home. See VAULT_PLAN.md. */}
+            * happens through the terminal at /vault/home. See docs/plans/VAULT_PLAN.md. */}
 
           <Link
             href="/admin/integrations"
