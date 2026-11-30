@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { Mail } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/BrandIcons";
@@ -11,6 +12,8 @@ import { AnimatedHeadline } from "@/components/hero/AnimatedHeadline";
 import { Magnetic } from "@/components/hero/Magnetic";
 import { Spotlight } from "@/components/hero/Spotlight";
 import { ClimbingWall } from "@/components/wall/ClimbingWall";
+import { GithubSection } from "@/components/github/GithubSection";
+import { GithubSkeleton } from "@/components/github/GithubSkeleton";
 
 // Bolts on the climbing wall, bottom to top. Sections that aren't on the
 // page (e.g. "Recently shipped" with no posts) are skipped automatically.
@@ -19,6 +22,7 @@ const WALL_SECTIONS = [
   { id: "about", label: "About" },
   { id: "shipped", label: "Recently shipped" },
   { id: "projects", label: "Projects" },
+  { id: "github", label: "GitHub" },
 ];
 import { Parallax } from "@/components/motion/Parallax";
 import { NowPlayingProvider } from "@/components/now-playing/NowPlayingProvider";
@@ -207,6 +211,12 @@ export default async function Home() {
           ))}
         </StaggerList>
       </section>
+
+      {/* GitHub activity. Streams in behind Suspense so a slow GitHub never
+        * delays the rest of the page; renders nothing if there's no data. */}
+      <Suspense fallback={<GithubSkeleton />}>
+        <GithubSection />
+      </Suspense>
 
       {/* Terminal-style vault easter egg. Meant to look like a prompt at
         * the bottom of the page — monospaced, dim, no visual emphasis.
