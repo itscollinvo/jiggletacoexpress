@@ -24,7 +24,6 @@ import { fetchGithubData } from "./fetch";
 import type { GithubData } from "./types";
 
 export type {
-  ContributionLevel,
   GithubCommit,
   GithubData,
   GithubDay,

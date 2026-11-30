@@ -179,7 +179,7 @@ function isRepo(node: GqlRepo | Record<string, never> | null): node is GqlRepo {
   return !!node && "name" in node;
 }
 
-export function normalize(
+function normalize(
   user: NonNullable<NonNullable<GqlResponse["data"]>["user"]>,
   now = new Date(),
 ): GithubData {
